@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { DisplayOneTimeOrRecurringSchedule } from "./DisplayOneTimeOrRecurringSchedule";
 import { GoTrash } from "react-icons/go";
 
@@ -17,8 +18,8 @@ export function EZScheduleTable({ returnData, handleDeleteEZSched, handleEZToggl
                     {
                         returnData.ezScheduleData.length ? returnData?.ezScheduleData?.map((ezData) => {
                             return (
-                                <>
-                                    <tr key={ezData.id} align="center">
+                                <Fragment key={ezData.id}>
+                                    <tr align="center">
                                         <td className="uppercase w-1/4 text-xs sm:text-sm"><DisplayOneTimeOrRecurringSchedule oneTime={ezData.oneTime} ezData={ezData} /></td>
                                         <td className={`uppercase ${ezData.blockAllow === 'block' ? 'text-red-500' : 'text-green-500'}`}>
                                             {ezData.blockAllow}
@@ -39,7 +40,7 @@ export function EZScheduleTable({ returnData, handleDeleteEZSched, handleEZToggl
                                                 data-days={ezData?.days}
                                                 checked={ezData?.toggleSched}
                                                 // data-macaddress={ezData?.macAddress}
-                                                onClick={e => handleEZToggle(e)}
+                                                onChange={e => handleEZToggle(e)}
                                             />
                                         </td>
                                         <td className="w-3 h-3">
@@ -57,7 +58,7 @@ export function EZScheduleTable({ returnData, handleDeleteEZSched, handleEZToggl
                                             </div>
                                         </td>
                                     </tr>
-                                </>
+                                </Fragment>
                             )
                         }) : <></>
                     }
