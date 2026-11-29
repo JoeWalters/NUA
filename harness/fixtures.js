@@ -122,25 +122,32 @@ export const dbRules = [
 
 // /getscheduledata returns both shapes the scheduler renders: cron rows and the
 // EasySched time-of-day rows.
+
+// A recurring row as the server actually returns it: `days` is a digit string
+// (see server/schema.prisma `days String?` and addEasySchedule's
+// convertDOWtoString), not an array. `convertDigitsToDOW` maps '12345' to Mon-Fri.
+export const ezScheduleRow = {
+    id: 3, scheduletype: 'recurring', blockAllow: 'block', hour: 6, minute: 30,
+    ampm: 'PM', days: '12345', date: null, oneTime: false,
+    toggleSched: true, deviceId: 1, jobName: 'evening'
+};
+
+// A one-time row: `days` is null, `date` is set. Exercises the one-time branch
+// of DisplayOneTimeOrRecurringSchedule and the `days: null` tolerant path.
+export const ezOneTimeRow = {
+    id: 4, scheduletype: 'one-time', blockAllow: 'allow', hour: 6, minute: 30,
+    ampm: 'AM', days: null, date: '2026-12-01T06:30:00.000Z', oneTime: true,
+    toggleSched: false, deviceId: 1, jobName: 'one-off'
+};
+
 export const schedules = {
     cronData: [
         { id: 1, crontime: '0 22 * * 1-5', crontype: 'block', toggleCron: true, deviceId: 1, jobName: 'bedtime' },
         { id: 2, crontime: '0 7 * * 1-5', crontype: 'allow', toggleCron: true, deviceId: 1, jobName: 'morning' }
     ],
-    // Kept empty on purpose: with rows present, EZScheduleTable renders
-    // DisplayOneTimeOrRecurringSchedule, which imports `convertDigitsToDOW` from
-    // ../../utility_functions/convertDigitsToDOTW — a module that does not exist
-    // (src/utility_functions/ has no such file), so the import is undefined and
-    // the render throws. See the card filed for that defect; flip this row in
-    // when it is fixed.
-    ezScheduleData: []
-};
-
-// A row to reproduce the crash above.
-export const ezScheduleRow = {
-    id: 3, scheduletype: 'recurring', blockAllow: 'block', hour: 6, minute: 30,
-    ampm: 'PM', days: ['M', 'T', 'W', 'Th', 'F'], date: null, oneTime: null,
-    toggleSched: true, deviceId: 1, jobName: 'evening'
+    // Both EasySched shapes render now: the recurring row (digit-string days) and
+    // the one-time row (date set, days null). convertDigitsToDOW tolerates both.
+    ezScheduleData: [ezScheduleRow, ezOneTimeRow]
 };
 
 // /activity-log rows. `mac` is what the server calls deviceMac; eventType/detail

@@ -1,5 +1,6 @@
 export function convertDigitsToDOW(digits) {
-    const mapToDays = digits.split("").map((digitDay) => {
+    if (!digits) return [];
+    const mapToDays = String(digits).split("").map((digitDay) => {
         switch (digitDay) {
             case "0":
                 return "Su";

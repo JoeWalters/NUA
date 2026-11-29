@@ -57,10 +57,14 @@ components with fixture data and **no** console errors:
 
 ## Known gaps (found by building this)
 
-- **`EZScheduleTable` crashes when it has rows.** `DisplayOneTimeOrRecurringSchedule`
-  imports `convertDigitsToDOW` from `../../utility_functions/convertDigitsToDOTW`,
-  and that module does not exist — the import is `undefined`, so any device with an
-  EasySched (recurring/one-time) schedule throws on render. `fixtures.js` keeps
-  `ezScheduleData` empty for that reason and exports `ezScheduleRow` to reproduce it.
-- React warns about missing `key` props in both schedule tables and about `checked`
-  without `onChange` on their toggle inputs (pre-existing, not harness-related).
+- **`EZScheduleTable` used to crash when it had rows.** `DisplayOneTimeOrRecurringSchedule`
+  imports `convertDigitsToDOW` from `../../utility_functions/convertDigitsToDOTW`
+  (it exists, at `src/components/utility_functions/convertDigitsToDOTW.js`). The crash
+  came from the fixture shape: `fixtures.js` used `days: ['M','T','W','Th','F']` (an
+  array), but the server returns a digit string (`days: '12345'`), so
+  `digits.split("")` threw. The fixture now uses the real digit-string shape and
+  `convertDigitsToDOW` tolerates `null`/non-string input, so the scheduler renders
+  both EasySched row shapes.
+- React used to warn about missing `key` props in both schedule tables and about
+  `checked` without `onChange` on their toggle inputs; both are fixed in
+  `EZScheduleTable.jsx` and `CronScheduleTable.jsx` (pre-existing, not harness-related).

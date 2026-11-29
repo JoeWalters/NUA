@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { GoTrash } from "react-icons/go";
 import { describeCron } from "../../../utility_functions/describeCron";
 
@@ -17,8 +18,8 @@ export function CronScheduleTable({ returnData, handleDeleteCron, handleCronTogg
                     {
                         returnData.cronData.length ? returnData?.cronData?.map((cronData) => {
                             return (
-                                <>
-                                    <tr key={cronData.id} align="center">
+                                <Fragment key={cronData.id}>
+                                    <tr align="center">
                                         <td className="w-1/4">
                                             {/* The raw expression stays visible; the sentence sits under it. */}
                                             <div className="text-xs sm:text-sm font-mono">{cronData.crontime}</div>
@@ -45,7 +46,7 @@ export function CronScheduleTable({ returnData, handleDeleteCron, handleCronTogg
                                                 data-crontype={cronData?.crontype}
                                                 checked={cronData?.toggleCron}
                                                 // data-macaddress={cronData?.macAddress}
-                                                onClick={e => handleCronToggle(e)}
+                                                onChange={e => handleCronToggle(e)}
                                             />
                                         </td>
                                         <td className="w-3 h-3">
@@ -63,7 +64,7 @@ export function CronScheduleTable({ returnData, handleDeleteCron, handleCronTogg
                                             </div>
                                         </td>
                                     </tr>
-                                </>
+                                </Fragment>
                             )
                         }) : <></>
                     }
